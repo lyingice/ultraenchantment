@@ -2,13 +2,25 @@
   "required": true,
   "minVersion": "0.8.5",
   "package": "com.lyingice.ultraenchantment.mixin",
-  "compatibilityLevel": "JAVA_21",
+  "compatibilityLevel": "JAVA_17",
   "injectors": {
     "defaultRequire": 1
   },
   "mixins": [
-    "RepairItemRecipeMixin",
+    "EnchantmentHelperMixin",
+    "ItemStackMixin",
+    "LivingEntityMixin",
+    "ProtectionEnchantmentMixin",
+    "ExperienceOrbMixin",
+    "BowItemMixin",
+    "CrossbowItemMixin",
+    "TridentItemMixin",
+    "MobMixin",
+    "ItemEntityMixin",
+    "PlayerAttackMixin",
+    "PlayerDisableShieldMixin",
     "EnchantmentMenuMixin",
-    "PlayerDisableShieldMixin"
+    "RepairItemRecipeMixin",
+    "EntityMixin"
   ]
 }

@@ -387,7 +387,7 @@ public class AscensionTableScreen extends AbstractContainerScreen<AscensionTable
             Component display = shown != null && shown != LineageTier.NATIVE
                     ? Component.translatable("enchantment." + Ultraenchantment.MODID + "."
                             + shown.id() + "." + row.rootId().getPath())
-                    : row.root().value().description();
+                    : Component.translatable(row.root().getDescriptionId());
             String name = this.font.plainSubstrByWidth(display.getString(), NAME_MAX_W);
             graphics.drawString(this.font, name, left + NAME_X, rowY + 7, GuiRender.TEXT, false);
 
@@ -577,7 +577,7 @@ public class AscensionTableScreen extends AbstractContainerScreen<AscensionTable
     }
 
     @Override
-    public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+    public boolean mouseScrolled(double mouseX, double mouseY, double scrollY) {
         if (scrollY > 0 && this.menu.canScrollUp()) {
             this.sendButton(AscensionTableMenu.BTN_SCROLL_UP);
             return true;
@@ -586,7 +586,7 @@ public class AscensionTableScreen extends AbstractContainerScreen<AscensionTable
             this.sendButton(AscensionTableMenu.BTN_SCROLL_DOWN);
             return true;
         }
-        return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
+        return super.mouseScrolled(mouseX, mouseY, scrollY);
     }
 
     private void sendButton(int id) {

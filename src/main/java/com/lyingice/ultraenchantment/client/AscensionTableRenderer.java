@@ -14,7 +14,6 @@ import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.resources.model.Material;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
-import net.minecraft.world.phys.AABB;
 
 /**
  * 附魔进阶台的<b>悬浮书</b> —— 逐字照抄原版 {@code EnchantTableRenderer}。
@@ -70,14 +69,7 @@ public class AscensionTableRenderer implements BlockEntityRenderer<AscensionTabl
         float open = Mth.lerp(partialTick, be.oOpen, be.open);
         this.bookModel.setupAnim(time, rightPage, leftPage, open);
         VertexConsumer consumer = BOOK_LOCATION.buffer(buffer, RenderType::entitySolid);
-        this.bookModel.render(pose, consumer, light, overlay, -1);
+        this.bookModel.render(pose, consumer, light, overlay, 1.0F, 1.0F, 1.0F, 1.0F);
         pose.popPose();
-    }
-
-    @Override
-    public AABB getRenderBoundingBox(AscensionTableBlockEntity be) {
-        var pos = be.getBlockPos();
-        return new AABB(pos.getX(), pos.getY(), pos.getZ(),
-                pos.getX() + 1.0, pos.getY() + 1.5, pos.getZ() + 1.0);
     }
 }

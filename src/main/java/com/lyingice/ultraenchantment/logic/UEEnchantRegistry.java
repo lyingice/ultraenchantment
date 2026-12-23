@@ -9,23 +9,14 @@ import java.util.Optional;
 import java.util.OptionalInt;
 import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.resources.ResourceLocation;
-import net.neoforged.fml.InterModComms;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.minecraftforge.fml.InterModComms;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import org.slf4j.Logger;
 
-/**
- * 运行期的「受支持附魔调参表」——目前唯一来源是 IMC。
- *
- * <p>为什么要与数据包<b>分开存</b>：IMC 在模组加载期就到齐，而数据包（阶段条目）可能在之后才加载；
- * 合并读取（{@code 数据包谱系 ∪ IMC 调参}）才不会因为时序把注册弄丢。
- *
- * <p>这里只承载<b>调参</b>：上限收紧、自定义键值、升级花费。
- * 每一阶的<b>效果</b>始终来自数据包（见 {@link UltraEnchantImc} 的说明）。
- */
+/** 运行期的「受支持附魔调参表」（IMC）。 */
 public final class UEEnchantRegistry {
     private static final Logger LOGGER = LogUtils.getLogger();
 
-    /** 一条 IMC 调参记录；各字段可缺省（缺省 = 不覆盖）。 */
     public record Tuning(OptionalInt maxTier, Map<String, String> attributes,
                          OptionalInt upgradeCostBase, OptionalInt upgradeCostPerTier) {
         public Tuning {
@@ -37,12 +28,10 @@ public final class UEEnchantRegistry {
 
     private UEEnchantRegistry() {}
 
-    /** 模组构造期挂到 mod bus（{@code FMLCommonSetupEvent}）。 */
     public static void onCommonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(UEEnchantRegistry::collectImc);
     }
 
-    /** 收集三类 IMC 消息。坏格式只 WARN，不中断其它注册。 */
     static void collectImc() {
         int applied = 0;
         for (String channel : new String[]{UltraEnchantImc.CHANNEL_REGISTER,
@@ -65,11 +54,6 @@ public final class UEEnchantRegistry {
         }
     }
 
-    /**
-     * 应用一条 payload：{@code "<ns:path>[;key=value]..."}。
-     *
-     * @return 解析出的附魔 id；格式非法时返回 {@code null}（已记 WARN）
-     */
     public static ResourceLocation applyPayload(String channel, String payload) {
         if (payload == null || payload.isBlank()) {
             LOGGER.warn("[IMC] {} 收到空载荷，已忽略", channel);
@@ -81,7 +65,6 @@ public final class UEEnchantRegistry {
             LOGGER.warn("[IMC] {} 载荷首段不是合法附魔 id：{}", channel, payload);
             return null;
         }
-
         Map<String, String> kv = new LinkedHashMap<>();
         for (int i = 1; i < parts.length; i++) {
             String segment = parts[i].trim();
@@ -95,7 +78,6 @@ public final class UEEnchantRegistry {
             }
             kv.put(segment.substring(0, eq).trim(), segment.substring(eq + 1).trim());
         }
-
         Tuning old = TUNINGS.get(root);
         OptionalInt maxTier = old == null ? OptionalInt.empty() : old.maxTier();
         Map<String, String> attributes = new LinkedHashMap<>(old == null ? Map.of() : old.attributes());
@@ -122,7 +104,6 @@ public final class UEEnchantRegistry {
             LOGGER.warn("[IMC] 未知通道 {}，已忽略", channel);
             return null;
         }
-
         TUNINGS.put(root, new Tuning(maxTier, attributes, base, perTier));
         LOGGER.info("[IMC] 已登记 {}（通道 {}）", root, channel);
         return root;
@@ -149,13 +130,11 @@ public final class UEEnchantRegistry {
         return Optional.ofNullable(TUNINGS.get(root));
     }
 
-    /** IMC 收紧后的阶级上限；{@code 0} = 未限制。 */
     public static int maxTierCap(ResourceLocation root) {
         Tuning tuning = TUNINGS.get(root);
         return tuning == null || tuning.maxTier().isEmpty() ? 0 : tuning.maxTier().getAsInt();
     }
 
-    /** 升级书花费：{@code base + per_tier × (目标等级 - 1)}；没有调参就用 {@code fallback}。 */
     public static int upgradeCost(ResourceLocation root, int fallback, int targetCurveLevel) {
         Tuning tuning = TUNINGS.get(root);
         if (tuning == null || (tuning.upgradeCostBase().isEmpty() && tuning.upgradeCostPerTier().isEmpty())) {
@@ -179,7 +158,6 @@ public final class UEEnchantRegistry {
         return Map.copyOf(TUNINGS);
     }
 
-    /** 自检用：清空全部调参（正式流程不会调用）。 */
     public static void clearAll() {
         TUNINGS.clear();
     }

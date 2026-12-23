@@ -256,7 +256,7 @@ public class LibraryScreen extends AbstractContainerScreen<LibraryMenu> {
                     .withStyle(generic > 0 ? ChatFormatting.GRAY : ChatFormatting.DARK_GRAY));
             for (LibraryMenu.StockEntry entry : this.menu.targetedBooks(tier)) {
                 lines.add(Component.literal("  ")
-                        .append(entry.root().value().description())
+                        .append(Component.translatable(entry.root().getDescriptionId()))
                         .append(Component.literal(" ×" + entry.count()))
                         .withStyle(ChatFormatting.GRAY));
             }
@@ -355,7 +355,7 @@ public class LibraryScreen extends AbstractContainerScreen<LibraryMenu> {
                 + row.rootId().getPath();
         return Language.getInstance().has(key)
                 ? Component.translatable(key).getString()
-                : row.root().value().description().getString();
+                : Component.translatable(row.root().getDescriptionId()).getString();
     }
 
     /** 12×12 迷你按钮 + 中间一个符号；由 {@link #ctrlIndexAt} 同源判定命中。 */
@@ -530,7 +530,7 @@ public class LibraryScreen extends AbstractContainerScreen<LibraryMenu> {
     }
 
     @Override
-    public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+    public boolean mouseScrolled(double mouseX, double mouseY, double scrollY) {
         if (scrollY > 0 && this.menu.canScrollUp()) {
             this.sendButton(LibraryMenu.BTN_SCROLL_UP);
             return true;
@@ -539,7 +539,7 @@ public class LibraryScreen extends AbstractContainerScreen<LibraryMenu> {
             this.sendButton(LibraryMenu.BTN_SCROLL_DOWN);
             return true;
         }
-        return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
+        return super.mouseScrolled(mouseX, mouseY, scrollY);
     }
 
     private void sendButton(int id) {

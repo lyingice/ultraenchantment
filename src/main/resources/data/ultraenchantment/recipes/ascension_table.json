@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "X": {
+      "item": "minecraft:experience_bottle"
+    },
+    "I": {
+      "item": "enchantinginfuser:advanced_enchanting_infuser"
+    }
+  },
+  "pattern": [
+    "XXX",
+    "XIX",
+    "XXX"
+  ],
+  "result": {
+    "count": 1,
+    "item": "ultraenchantment:ascension_table"
+  },
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "enchantinginfuser"
+    }
+  ]
+}

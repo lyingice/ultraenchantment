@@ -1,6 +1,6 @@
 package com.lyingice.ultraenchantment;
 
-import net.neoforged.neoforge.common.ModConfigSpec;
+import net.minecraftforge.common.ForgeConfigSpec;
 
 /**
  * 模组配置（COMMON）。
@@ -15,32 +15,32 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 public final class UEConfig {
     private UEConfig() {}
 
-    public static final ModConfigSpec SPEC;
+    public static final ForgeConfigSpec SPEC;
     /** 无神化：第 1/2/3 行的**每点附魔能力**触发率（锚点：15 点 + 第 3 行 ⇒ 30%）。 */
-    public static final ModConfigSpec.DoubleValue VANILLA_RATE_ROW_1;
-    public static final ModConfigSpec.DoubleValue VANILLA_RATE_ROW_2;
-    public static final ModConfigSpec.DoubleValue VANILLA_RATE_ROW_3;
+    public static final ForgeConfigSpec.DoubleValue VANILLA_RATE_ROW_1;
+    public static final ForgeConfigSpec.DoubleValue VANILLA_RATE_ROW_2;
+    public static final ForgeConfigSpec.DoubleValue VANILLA_RATE_ROW_3;
     /** 无神化：一次进阶**几条**附魔（默认 1..2）。 */
-    public static final ModConfigSpec.IntValue VANILLA_COUNT_MIN;
-    public static final ModConfigSpec.IntValue VANILLA_COUNT_MAX;
+    public static final ForgeConfigSpec.IntValue VANILLA_COUNT_MIN;
+    public static final ForgeConfigSpec.IntValue VANILLA_COUNT_MAX;
     /** 无神化：掷到的**目标阶级**权重（默认 70% / 25% / 5%）。会按总和归一化，填 0 即禁用该档。 */
-    public static final ModConfigSpec.DoubleValue VANILLA_TIER_ADVANCED;
-    public static final ModConfigSpec.DoubleValue VANILLA_TIER_SUPER;
-    public static final ModConfigSpec.DoubleValue VANILLA_TIER_ULTRA;
+    public static final ForgeConfigSpec.DoubleValue VANILLA_TIER_ADVANCED;
+    public static final ForgeConfigSpec.DoubleValue VANILLA_TIER_SUPER;
+    public static final ForgeConfigSpec.DoubleValue VANILLA_TIER_ULTRA;
     /**
      * 无神化：各阶级吃「附魔能力带来的等级」的**比例**（默认 高阶 60% / 超级 40% / 究极 20%）。
      *
      * <p>阶级越高越稀有，越不受附魔能力影响 —— 所以系数越来越小。
      * 进阶后的曲线等级 = 基础等级 × 本系数（至少 1）。
      */
-    public static final ModConfigSpec.DoubleValue VANILLA_LEVEL_FACTOR_ADVANCED;
-    public static final ModConfigSpec.DoubleValue VANILLA_LEVEL_FACTOR_SUPER;
-    public static final ModConfigSpec.DoubleValue VANILLA_LEVEL_FACTOR_ULTRA;
+    public static final ForgeConfigSpec.DoubleValue VANILLA_LEVEL_FACTOR_ADVANCED;
+    public static final ForgeConfigSpec.DoubleValue VANILLA_LEVEL_FACTOR_SUPER;
+    public static final ForgeConfigSpec.DoubleValue VANILLA_LEVEL_FACTOR_ULTRA;
 
     /** 有神化：同上（默认 0.1% / 0.25% / 0.5%）。 */
-    public static final ModConfigSpec.DoubleValue APOTHIC_RATE_ROW_1;
-    public static final ModConfigSpec.DoubleValue APOTHIC_RATE_ROW_2;
-    public static final ModConfigSpec.DoubleValue APOTHIC_RATE_ROW_3;
+    public static final ForgeConfigSpec.DoubleValue APOTHIC_RATE_ROW_1;
+    public static final ForgeConfigSpec.DoubleValue APOTHIC_RATE_ROW_2;
+    public static final ForgeConfigSpec.DoubleValue APOTHIC_RATE_ROW_3;
 
     /**
      * 有神化：**位阶（Eterna）分档**决定一次进阶几条 —— 三处边界 + 每档的最小/最大条数。
@@ -48,25 +48,25 @@ public final class UEConfig {
      * <p>默认（作者 2026-10 给的口径）：{@code ≤30 → 1}；{@code 30~45 → 1..2}；
      * {@code 45~90 → 1..3}；{@code ≥90 → 2..3}。不足则作废。
      */
-    public static final ModConfigSpec.DoubleValue APOTHIC_ETERNA_BAND_1;
-    public static final ModConfigSpec.DoubleValue APOTHIC_ETERNA_BAND_2;
-    public static final ModConfigSpec.DoubleValue APOTHIC_ETERNA_BAND_3;
-    public static final ModConfigSpec.IntValue APOTHIC_COUNT_BAND_1_MIN;
-    public static final ModConfigSpec.IntValue APOTHIC_COUNT_BAND_1_MAX;
-    public static final ModConfigSpec.IntValue APOTHIC_COUNT_BAND_2_MIN;
-    public static final ModConfigSpec.IntValue APOTHIC_COUNT_BAND_2_MAX;
-    public static final ModConfigSpec.IntValue APOTHIC_COUNT_BAND_3_MIN;
-    public static final ModConfigSpec.IntValue APOTHIC_COUNT_BAND_3_MAX;
-    public static final ModConfigSpec.IntValue APOTHIC_COUNT_BAND_4_MIN;
-    public static final ModConfigSpec.IntValue APOTHIC_COUNT_BAND_4_MAX;
+    public static final ForgeConfigSpec.DoubleValue APOTHIC_ETERNA_BAND_1;
+    public static final ForgeConfigSpec.DoubleValue APOTHIC_ETERNA_BAND_2;
+    public static final ForgeConfigSpec.DoubleValue APOTHIC_ETERNA_BAND_3;
+    public static final ForgeConfigSpec.IntValue APOTHIC_COUNT_BAND_1_MIN;
+    public static final ForgeConfigSpec.IntValue APOTHIC_COUNT_BAND_1_MAX;
+    public static final ForgeConfigSpec.IntValue APOTHIC_COUNT_BAND_2_MIN;
+    public static final ForgeConfigSpec.IntValue APOTHIC_COUNT_BAND_2_MAX;
+    public static final ForgeConfigSpec.IntValue APOTHIC_COUNT_BAND_3_MIN;
+    public static final ForgeConfigSpec.IntValue APOTHIC_COUNT_BAND_3_MAX;
+    public static final ForgeConfigSpec.IntValue APOTHIC_COUNT_BAND_4_MIN;
+    public static final ForgeConfigSpec.IntValue APOTHIC_COUNT_BAND_4_MAX;
 
     /**
      * 有神化：掷到的**目标阶级**权重。默认 {@code 1 / 0 / 0} ⇒ <b>只进一阶</b>（保持既有行为）；
      * 想让它也能跳阶，按无神化那样填即可（例如 0.7 / 0.25 / 0.05）。
      */
-    public static final ModConfigSpec.DoubleValue APOTHIC_TIER_ADVANCED;
-    public static final ModConfigSpec.DoubleValue APOTHIC_TIER_SUPER;
-    public static final ModConfigSpec.DoubleValue APOTHIC_TIER_ULTRA;
+    public static final ForgeConfigSpec.DoubleValue APOTHIC_TIER_ADVANCED;
+    public static final ForgeConfigSpec.DoubleValue APOTHIC_TIER_SUPER;
+    public static final ForgeConfigSpec.DoubleValue APOTHIC_TIER_ULTRA;
 
     /**
      * 有神化：各阶级的**等级系数**（乘在「量子化给出的等级」上）。
@@ -74,36 +74,36 @@ public final class UEConfig {
      * <p>默认全 1.0 ⇒ 不改变既有行为；想和无神化一样让「阶级越高越不吃加成」，
      * 填成 0.6 / 0.4 / 0.2 即可。
      */
-    public static final ModConfigSpec.DoubleValue APOTHIC_LEVEL_FACTOR_ADVANCED;
-    public static final ModConfigSpec.DoubleValue APOTHIC_LEVEL_FACTOR_SUPER;
-    public static final ModConfigSpec.DoubleValue APOTHIC_LEVEL_FACTOR_ULTRA;
+    public static final ForgeConfigSpec.DoubleValue APOTHIC_LEVEL_FACTOR_ADVANCED;
+    public static final ForgeConfigSpec.DoubleValue APOTHIC_LEVEL_FACTOR_SUPER;
+    public static final ForgeConfigSpec.DoubleValue APOTHIC_LEVEL_FACTOR_ULTRA;
 
     /** 神化路径：**每点阿卡那**额外增加的绝对触发概率（默认 0.02%）。 */
-    public static final ModConfigSpec.DoubleValue ARCANA_BONUS;
+    public static final ForgeConfigSpec.DoubleValue ARCANA_BONUS;
     /** 神化路径：有「量子稳定」时，触发概率的倍率（默认 ×1.5）。 */
-    public static final ModConfigSpec.DoubleValue STABLE_MULTIPLIER;
+    public static final ForgeConfigSpec.DoubleValue STABLE_MULTIPLIER;
     /** 神化路径：进阶后等级的随机上限系数 —— 上限 = max(1, 台面等级 / 这个数)（默认 3）。 */
-    public static final ModConfigSpec.IntValue LEVEL_DIVISOR;
+    public static final ForgeConfigSpec.IntValue LEVEL_DIVISOR;
 
     // ── `ue:*` 扩展效果的全局安全边界 ────────────────────────────────────
     // 具体数值写在阶段 JSON 的 ue_effects 里（随附魔 / 阶级 / 等级变化）；
     // 这里只是**上限与开关**，防止数据包写出失控值，或玩家靠叠加装备把效果堆到崩坏。
 
     /** 真实伤害总上限（占本次伤害比例的上限）。数据包 cap 超过它会被压到它。 */
-    public static final ModConfigSpec.DoubleValue MAX_REAL_DAMAGE_CAP;
+    public static final ForgeConfigSpec.DoubleValue MAX_REAL_DAMAGE_CAP;
     /** 双重保护：**单件**装备的减伤上限。多件按乘法叠加，但单件不得超过这一值。 */
-    public static final ModConfigSpec.DoubleValue MAX_DOUBLE_PROTECTION_PER_ITEM;
+    public static final ForgeConfigSpec.DoubleValue MAX_DOUBLE_PROTECTION_PER_ITEM;
     /** 真实伤害 / 反伤等相互触发的递归深度上限，超过即不再向下传导。 */
-    public static final ModConfigSpec.IntValue MAX_EFFECT_RECURSION;
+    public static final ForgeConfigSpec.IntValue MAX_EFFECT_RECURSION;
     /** 多段跳：额外跳跃次数的上限（与数据包值取小）。 */
-    public static final ModConfigSpec.IntValue MAX_MULTI_JUMPS;
+    public static final ForgeConfigSpec.IntValue MAX_MULTI_JUMPS;
     /** 自动拾取：扫描主人掉落的半径上限。 */
-    public static final ModConfigSpec.DoubleValue AUTO_PICKUP_RADIUS;
+    public static final ForgeConfigSpec.DoubleValue AUTO_PICKUP_RADIUS;
     /** 效果总开关：关掉后全部 `ue:*` 扩展效果不生效（调试用）。 */
-    public static final ModConfigSpec.BooleanValue UE_EFFECTS_ENABLED;
+    public static final ForgeConfigSpec.BooleanValue UE_EFFECTS_ENABLED;
 
     static {
-        ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
+        ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
         builder.comment("附魔台「进阶」的全部数值。想快速验证机制，把这些数临时调成 1.0 即可（1.0 = 100%）。")
                 .push("enchanting");
         // ── 锚点（作者 2026-10 指定，以此为准）──
